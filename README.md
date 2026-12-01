@@ -8,7 +8,7 @@ Modul ulang kaji Matematik KSSM Tingkatan 4 (10 bab + Cabaran Campuran) oleh Cik
 ## Pasang sebagai aplikasi
 - **Android (Chrome):** buka pautan › butang **Pasang** dalam modul, atau menu ⋮ › *Tambah ke skrin utama*.
 - **iPhone/iPad (Safari):** butang Kongsi › *Add to Home Screen*.
-- Murid: ikon **Modul Murid**. Guru: buka `dashboard.html` dan pasang ikon **Modul Guru**.
+- Murid: ikon **MathsT4 Modul Murid**. Guru: buka `dashboard.html` dan pasang ikon **MathsT4 Modul Guru**.
 - Selepas dibuka sekali, modul murid berfungsi tanpa internet. Versi baharu dimuat turun secara senyap dan digunakan pada pembukaan seterusnya.
 
 Fail:

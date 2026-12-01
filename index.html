@@ -2,8 +2,15 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest-murid.webmanifest">
+<link rel="icon" type="image/png" href="ikon/favicon-murid.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon-murid.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Modul Murid">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14284b">
+<meta name="theme-color" content="#18204e">
 <meta name="description" content="Modul Matematik Tingkatan 4 KSSM: ulang kaji interaktif luar talian.">
 <title>Pengembaraan Pulau Matematik · Tingkatan 4</title>
 <style>
@@ -18938,6 +18945,37 @@ html.calm #grid .card::before{animation:none}
   var kemudian=+(g('modulT4-daftarKemudian')||0);
   if(url() && !murid() && Date.now()-kemudian>3*864e5 && !location.hash) setTimeout(bukaDaftar,600);
   setTimeout(function(){ hantar(true) },3000);
+  /* ---------- Aplikasi boleh dipasang (PWA) ---------- */
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+    window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) });
+  }
+  var PX={ms:{t:'📲 Pasang Modul Murid di telefon anda',d:'Buka terus dari skrin utama, dan berfungsi tanpa internet.',b:'Pasang',n:'Nanti',
+              ios:'Pada iPhone/iPad: tekan butang Kongsi (petak dengan anak panah ke atas) › "Add to Home Screen".',ok:'Faham'},
+          en:{t:'📲 Install Modul Murid on your phone',d:'Open it straight from your home screen, and it works offline.',b:'Install',n:'Later',
+              ios:'On iPhone/iPad: tap the Share button (square with an up arrow) › "Add to Home Screen".',ok:'Got it'}};
+  var pasangEv=null, pasangEl=document.createElement('section');
+  pasangEl.id='hapPasang'; pasangEl.hidden=true;
+  css.textContent+='#hapPasang{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;padding:12px 16px;border-radius:18px;'+
+    'border:1px dashed #ffd45b;background:#1a2459cc;color:#d7defe;font-size:calc(14px*var(--z,1))}#hapPasang b{color:#fff;display:block}#hapPasang .hx-w{flex:1;min-width:200px}'+
+    '#hapPasang small{color:#c9d2ff}#hapPasang .hapBtn{border:1px solid #6976c2;background:linear-gradient(180deg,#303b7d,#202958);color:#fff}#hapPasang .hapBtn.pri{background:linear-gradient(135deg,#fff07b,#ffbd39 60%,#ff9630);border:1px solid #fff1a6;color:#4c2a00}';
+  bar.parentNode.insertBefore(pasangEl,bar);
+  var standalone=(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  function nantiAktif(){ return Date.now()-(+(g('modulT4-pasangNanti')||0))<7*864e5 }
+  function lukisPasang(){
+    var X=PX[lang()];
+    if(standalone || nantiAktif() || (!pasangEv && !(ios && location.protocol==='https:'))){ pasangEl.hidden=true; return }
+    pasangEl.hidden=false;
+    pasangEl.innerHTML='<div class="hx-w"><b>'+esc(X.t)+'</b><small>'+esc(pasangEv?X.d:X.ios)+'</small></div>'+
+      '<button type="button" class="hapBtn" id="hapPasN">'+esc(pasangEv?X.n:X.ok)+'</button>'+(pasangEv?'<button type="button" class="hapBtn pri" id="hapPasY">'+esc(X.b)+'</button>':'');
+    $('hapPasN').onclick=function(){ s('modulT4-pasangNanti',String(Date.now())); lukisPasang() };
+    if(pasangEv) $('hapPasY').onclick=function(){ var e=pasangEv; pasangEv=null; e.prompt(); (e.userChoice||Promise.resolve()).then(function(){ lukisPasang() }) };
+  }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pasangEv=e; lukisPasang() });
+  window.addEventListener('appinstalled',function(){ pasangEv=null; standalone=true; lukisPasang() });
+  document.addEventListener('click',function(e){ var t=e.target && e.target.closest && e.target.closest('[data-lang]'); if(t) setTimeout(lukisPasang,0) });
+  lukisPasang();
+
   window.HAP_SYNC={hantar:function(){ hantar(true) },payload:function(){ return murid()?payload():null },daftar:bukaDaftar,ujian:mulaUjian};
 })();
 </script>

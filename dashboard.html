@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#18204e">
+<link rel="manifest" href="manifest-guru.webmanifest">
+<link rel="icon" type="image/png" href="ikon/favicon-guru.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon-guru.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Modul Guru">
 <title>Dashboard Analisis · Modul Matematik T4</title>
 <style>
 .viz-root{color-scheme:light;
@@ -109,7 +116,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <label class="f" for="pin">PIN guru</label>
     <input id="pin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 8px">
     <p class="err" id="loginErr" role="alert"></p>
-    <div class="toolbar"><button class="btn pri" type="submit">Buka dashboard</button><button class="btn" type="button" id="demoBtn">Lihat contoh (data rekaan)</button></div>
+    <div class="toolbar"><button class="btn" type="button" id="pasangBtn2" hidden>📲 Pasang aplikasi</button><button class="btn pri" type="submit">Buka dashboard</button><button class="btn" type="button" id="demoBtn">Lihat contoh (data rekaan)</button></div>
   </form>
 </section>
 
@@ -122,6 +129,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <div class="toolbar">
       <label class="f">Kelas<select id="fKelas"></select></label>
       <label class="f">Graf perkembangan<select id="fHari"><option value="30">30 hari lepas</option><option value="90" selected>90 hari lepas</option><option value="0">Semua</option></select></label>
+      <button class="btn pri" id="pasangBtn" type="button" hidden>📲 Pasang aplikasi</button>
       <button class="btn" id="refBtn" type="button">Muat semula</button>
       <button class="btn" id="csvBtn" type="button">Muat turun CSV</button>
       <button class="btn" id="outBtn" type="button">Keluar</button>
@@ -483,6 +491,16 @@ $('loginF').onsubmit=function(e){ e.preventDefault(); var pin=$('pin').value.tri
   if(!pin){ $('loginErr').textContent='Sila masukkan PIN.'; return }
   $('loginErr').textContent=''; btn.disabled=true; btn.textContent='Memuat…';
   muat(pin).catch(function(er){ $('loginErr').textContent=er.message }).then(function(){ btn.disabled=false; btn.textContent='Buka dashboard' }) };
+
+/* ---------- Aplikasi boleh dipasang (PWA) ---------- */
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}) });
+var pasangEv=null;
+function lukisPasang(){ ['pasangBtn','pasangBtn2'].forEach(function(id){ var b=$(id); if(b) b.hidden=!pasangEv }) }
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pasangEv=e; lukisPasang() });
+window.addEventListener('appinstalled',function(){ pasangEv=null; lukisPasang() });
+['pasangBtn','pasangBtn2'].forEach(function(id){ $(id).onclick=function(){ if(!pasangEv) return; var e=pasangEv; pasangEv=null; e.prompt(); lukisPasang() } });
+if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone){ var pp=document.createElement('p'); pp.className='sub'; pp.style.marginTop='10px';
+  pp.textContent='iPhone/iPad: tekan butang Kongsi › "Add to Home Screen" untuk memasang dashboard ini sebagai aplikasi.'; $('loginF').appendChild(pp) }
 
 if(window.DEMO_AUTO || /[?&]demo\b/.test(location.search)){ DATA=demoData(); DEMO=true; mula() }
 else if(ss('pinT4') && API){ muat(ss('pinT4')).catch(function(){ $('login').hidden=false }) }

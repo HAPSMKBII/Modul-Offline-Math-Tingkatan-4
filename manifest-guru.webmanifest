@@ -1,7 +1,7 @@
 {
  "id": "./dashboard.html",
  "name": "MathsT4 Modul Guru",
- "short_name": "MathsT4 Modul Guru",
+ "short_name": "MathsT4 Guru",
  "description": "Dashboard analisis kemajuan murid bagi Modul Matematik T4.",
  "lang": "ms",
  "start_url": "./dashboard.html",

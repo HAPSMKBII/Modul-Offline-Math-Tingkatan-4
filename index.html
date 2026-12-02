@@ -18696,7 +18696,7 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
   function acak(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var r=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[r]; a[r]=t } return a }
 
   var TX={
-    ms:{pKelas:'Kelas',pOut:'Log keluar',pOutH:'Log keluar?',pOutP:'Nama dan kelas akan dibuang daripada peranti ini. Kemajuan, bintang dan markah misi tetap disimpan dalam peranti. Data yang sudah dihantar kepada guru tidak terjejas.',pOutY:'Log keluar',pOutN:'Batal',who:'Murid',none:'Belum mendaftar. Daftar dengan kod kelas daripada guru supaya guru dapat melihat kemajuan anda.',reg:'Daftar',chg:'Tukar',
+    ms:{pNone:'Belum mendaftar',pNoneS:'Daftar supaya guru nampak kemajuan',pKelas:'Kelas',pOut:'Log keluar',pOutH:'Log keluar?',pOutP:'Nama dan kelas akan dibuang daripada peranti ini. Kemajuan, bintang dan markah misi tetap disimpan dalam peranti. Data yang sudah dihantar kepada guru tidak terjejas.',pOutY:'Log keluar',pOutN:'Batal',who:'Murid',none:'Belum mendaftar. Daftar dengan kod kelas daripada guru supaya guru dapat melihat kemajuan anda.',reg:'Daftar',chg:'Tukar',
         sent:'Dihantar kepada guru ',wait:'Menunggu internet untuk dihantar',noUrl:'Disimpan dalam peranti ini',err:'Belum berjaya dihantar. Akan dicuba lagi.',
         h:'Daftar murid',p1:'Masukkan kod kelas yang diberi oleh guru anda. Perlu internet untuk langkah ini (sekali sahaja).',
         p2:'Pilih nama anda. Kemajuan, masa belajar dan markah ujian diagnostik anda akan dihantar kepada guru untuk menilai pembelajaran.',
@@ -18711,7 +18711,7 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
         siapH:'Ujian selesai',skor:function(a,b){return 'Markah: '+a+' / '+b},banding:function(a,b,n){return 'Ujian pra: '+a+'/'+n+' → Ujian pasca: '+b+'/'+n},
         semak:'Semakan jawapan',betul:'Jawapan betul',andaJ:'Jawapan anda',tutup:'Tutup',lewat:'(diambil selepas mula belajar)',
         praNota:'Jawapan tidak ditunjukkan sekarang supaya ujian pasca adil. Selamat belajar!'},
-    en:{pKelas:'Class',pOut:'Log out',pOutH:'Log out?',pOutP:'Your name and class will be removed from this device. Your progress, stars and mission scores stay on this device. Data already sent to your teacher is not affected.',pOutY:'Log out',pOutN:'Cancel',who:'Student',none:'Not registered. Register with the class code from your teacher so your teacher can see your progress.',reg:'Register',chg:'Change',
+    en:{pNone:'Not registered',pNoneS:'Register so your teacher sees your progress',pKelas:'Class',pOut:'Log out',pOutH:'Log out?',pOutP:'Your name and class will be removed from this device. Your progress, stars and mission scores stay on this device. Data already sent to your teacher is not affected.',pOutY:'Log out',pOutN:'Cancel',who:'Student',none:'Not registered. Register with the class code from your teacher so your teacher can see your progress.',reg:'Register',chg:'Change',
         sent:'Sent to teacher ',wait:'Waiting for internet to send',noUrl:'Saved on this device',err:'Not sent yet. Will try again.',
         h:'Student registration',p1:'Enter the class code given by your teacher. This step needs the internet (once only).',
         p2:'Choose your name. Your progress, study time and diagnostic test scores will be sent to your teacher to evaluate learning.',
@@ -18850,7 +18850,7 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
     '.hx-prof{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border-radius:999px;background:linear-gradient(180deg,#2c3678f2,#1c2356f2);border:1px solid #6f7ad0;box-shadow:0 4px 14px #050a2c66;color:#fff;font-size:calc(13px*var(--z,1));max-width:100%}'+
     '.hx-prof[hidden]{display:none}.hx-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#4c2a00;background:linear-gradient(135deg,#fff07b,#ffbd39)}'+
     '.hx-pi{display:flex;flex-direction:column;line-height:1.2;min-width:0}.hx-pi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}.hx-pi small{opacity:.85}'+
-    '.hx-out{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffb3b3;background:#fff1f1;color:#8a1c1c;font:inherit;font-weight:800;cursor:pointer}';
+    '.hx-in{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #fff1a6;background:linear-gradient(135deg,#fff07b,#ffbd39 60%,#ff9630);color:#4c2a00;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #a65b18}#hapSync[hidden]{display:none}.hx-out{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffb3b3;background:#fff1f1;color:#8a1c1c;font:inherit;font-weight:800;cursor:pointer}';
   document.head.appendChild(css);
 
   /* ---------- Petak profil murid (atas, kanan) ---------- */
@@ -18858,7 +18858,10 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
   (function(){ var au=document.querySelector('#home .author'); if(au && au.parentNode){ var row=document.createElement('div'); row.className='hx-toprow'; au.parentNode.insertBefore(row,au); row.appendChild(au); row.appendChild(prof) } })();
   function paintProf(){
     var m=murid();
-    if(!m){ prof.hidden=true; prof.innerHTML=''; return }
+    if(!m){ prof.hidden=false; prof.className='hx-prof hx-anon';
+      prof.innerHTML='<span class="hx-av" aria-hidden="true">?</span><span class="hx-pi"><b>'+esc(L('pNone'))+'</b><small>'+esc(L('pNoneS'))+'</small></span><button type="button" class="hx-in" id="hxIn">'+esc(L('reg'))+'</button>';
+      $('hxIn').onclick=bukaDaftar; return }
+    prof.className='hx-prof';
     prof.hidden=false;
     prof.innerHTML='<span class="hx-av" aria-hidden="true">'+esc((m.nama||'?').trim().charAt(0).toUpperCase())+'</span><span class="hx-pi"><b>'+esc(m.nama)+'</b><small>'+esc(L('pKelas'))+': '+esc(m.kelas)+'</small></span><button type="button" class="hx-out" id="hxOut">'+esc(L('pOut'))+'</button>';
     $('hxOut').onclick=function(){
@@ -18879,7 +18882,8 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
   function waktu(t){ var d=new Date(t); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }
   function paint(){
     var m=murid(), st=j(K_SYNC)||{}, status;
-    if(!m){ bar.innerHTML='<div class="hx-who"><small>'+esc(L('none'))+'</small></div><button type="button" class="hapBtn pri" id="hapReg">'+esc(L('reg'))+'</button>'; }
+    bar.hidden=!m;
+    if(!m){ bar.innerHTML='<button type="button" id="hapReg" hidden></button>'; }
     else{
       if(!url()) status=L('noUrl');
       else if(!navigator.onLine) status=L('wait');

@@ -23,38 +23,35 @@
 [data-theme="dark"] .viz-root{color-scheme:dark;
   --page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#a3a3a3;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
   --series-1:#338ced;--series-2:#e76624;--good-ink:#53c556;--accent:#519ced;--chip:#22262d}
-.viz-root{--m-bg:#f3f6fb;--m-ink:#0f1b3d;--m-sub:#4a5878;--m-line:rgba(27,100,190,.07);--m-line2:rgba(27,100,190,.14);--m-card:rgba(255,255,255,.92);--m-cardb:#d6e0f0;--m-glyph:rgba(15,74,150,.10);--m-acc:#1b64be;--m-acc2:#0a8f7a;--m-tint:#e8f0fb}
-[data-theme="dark"] .viz-root{--m-bg:#0b1226;--m-ink:#eef2ff;--m-sub:#a7b3d6;--m-line:rgba(120,160,255,.06);--m-line2:rgba(120,160,255,.12);--m-card:rgba(18,27,54,.92);--m-cardb:#2a3767;--m-glyph:rgba(160,190,255,.09);--m-acc:#6ea8ff;--m-acc2:#3fd1b4;--m-tint:#16224a}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{--m-bg:#0b1226;--m-ink:#eef2ff;--m-sub:#a7b3d6;--m-line:rgba(120,160,255,.06);--m-line2:rgba(120,160,255,.12);--m-card:rgba(18,27,54,.92);--m-cardb:#2a3767;--m-glyph:rgba(160,190,255,.09);--m-acc:#6ea8ff;--m-acc2:#3fd1b4;--m-tint:#16224a}}
-.menu{position:relative;min-height:100vh;overflow:hidden;color:var(--m-ink);background-color:var(--m-bg);
-  background-image:linear-gradient(var(--m-line2) 1px,transparent 1px),linear-gradient(90deg,var(--m-line2) 1px,transparent 1px),linear-gradient(var(--m-line) 1px,transparent 1px),linear-gradient(90deg,var(--m-line) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+/* Menu guru: kad emas pepenjuru (rujukan visual guru) */
+.viz-root{--g-bg1:#fff6dc;--g-bg2:#ecd9a6;--g-ink:#3a2a00;--g-sub:#7a5d16}
+[data-theme="dark"] .viz-root{--g-bg1:#1a1408;--g-bg2:#040302;--g-ink:#fff1c9;--g-sub:#d8bd7a}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{--g-bg1:#1a1408;--g-bg2:#040302;--g-ink:#fff1c9;--g-sub:#d8bd7a}}
+.menu{--g-bg1:#1a1408;--g-bg2:#040302;--g-ink:#fff1c9;--g-sub:#d8bd7a;color-scheme:dark;position:relative;min-height:100vh;min-height:100dvh;color:var(--g-ink);background:radial-gradient(100% 70% at 50% 45%,var(--g-bg1),var(--g-bg2))}
 .menu[hidden]{display:none}
-.menu-art{position:absolute;inset:0;pointer-events:none}
-.menu-art span{position:absolute;font:italic 600 clamp(28px,5vw,64px)/1 "Cambria Math","Times New Roman",serif;color:var(--m-glyph);user-select:none}
-.menu-art svg{position:absolute;right:-40px;bottom:-30px;width:min(72vw,720px)}
-.menu-in{position:relative;max-width:1040px;margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;min-height:100vh}
-.menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.menu-in{max-width:1000px;margin:0 auto;padding:14px 14px 12px;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.menu-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 26px/1 "Cambria Math","Times New Roman",serif;color:#fff;background:linear-gradient(135deg,var(--m-acc),var(--m-acc2));box-shadow:0 8px 20px -8px var(--m-acc)}
-.brand b{display:block;font-size:1.05rem;letter-spacing:.01em}.brand small{color:var(--m-sub);font-size:.82rem}
-.menu h1{font-size:clamp(1.7rem,4.2vw,2.7rem);letter-spacing:-.02em;margin:8vh 0 6px;line-height:1.15}
-.menu h1 em{font-style:normal;background:linear-gradient(90deg,var(--m-acc),var(--m-acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.menu .lead{color:var(--m-sub);font-size:1.05rem;margin:0 0 28px;max-width:620px}
-.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.mcard{display:flex;flex-direction:column;gap:8px;text-align:left;text-decoration:none;font:inherit;color:var(--m-ink);background:var(--m-card);border:1px solid var(--m-cardb);border-radius:20px;padding:22px 22px 20px;cursor:pointer;
-  box-shadow:0 18px 40px -24px rgba(15,27,61,.45);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
-.mcard:hover{transform:translateY(-3px);border-color:var(--m-acc);box-shadow:0 24px 50px -24px rgba(27,100,190,.55)}
-.mcard:focus-visible,.thm:focus-visible{outline:3px solid var(--m-acc);outline-offset:3px}
-.mcard .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--m-tint);border:1px solid var(--m-cardb)}
-.mcard .ic svg{width:34px;height:34px}
-.mcard h2{margin:6px 0 0;font-size:1.25rem}
-.mcard p{margin:0;color:var(--m-sub);font-size:.95rem}
-.mcard .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--m-acc)}
-.mfoot{margin-top:auto;padding-top:32px;color:var(--m-sub);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 26px/1 "Cambria Math","Times New Roman",serif;color:#3a2500;
+  background:linear-gradient(135deg,#fff3c2,#ffd458 45%,#e0a11b);box-shadow:0 0 18px rgba(255,190,40,.7),inset 0 1px 0 #fff}
+.brand b{display:block;font-size:1.02rem;letter-spacing:.02em}.brand small{color:var(--g-sub);font-size:.8rem}
+.thm{min-height:40px;border-radius:999px;border:1px solid #e0a11b;background:transparent;color:var(--g-ink);padding:0 14px;font:inherit;font-weight:700;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.cardwrap{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.gcard{display:block;width:min(100%,calc((100dvh - 150px) * 0.6878),620px);height:auto;aspect-ratio:1040/1512;filter:drop-shadow(0 0 22px rgba(255,190,40,.45)) drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.gcard .tri{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transition:transform .12s ease,filter .12s ease}
+.gcard #toDash{transform-origin:35% 35%}.gcard #toModul{transform-origin:65% 65%}
+.gcard .tri:hover{filter:brightness(1.08)}
+.gcard .tri:focus-visible{filter:brightness(1.12) drop-shadow(0 0 10px #fff3a0)}
+/* kesan ditekan: masuk ke dalam */
+.gcard .tri:active,.gcard .tri.tekan{transform:scale(.965);filter:brightness(.82) saturate(1.1) drop-shadow(0 0 0 transparent)}
+.gcard .ttl text{font-size:104px;fill:url(#gText)}
+.gcard text{font-family:Georgia,'Times New Roman',serif}
+.mfoot{padding-top:6px;color:var(--g-sub);font-size:.78rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mfoot i{font-family:"Cambria Math","Times New Roman",serif}
-.thm{min-height:40px;border-radius:999px;border:1px solid var(--m-cardb);background:var(--m-card);color:var(--m-ink);padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.mcard{transition:none}}
+/* kesan ditekan untuk semua butang guru */
+.viz-root .btn,.viz-root .thm,.viz-root .row-btn,.viz-root select{transition:transform .08s ease,box-shadow .08s ease,filter .08s ease}
+.viz-root .btn:active,.viz-root .thm:active,.viz-root .row-btn:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 3px 8px rgba(0,0,0,.35);filter:brightness(.92)}
+@media (prefers-reduced-motion:reduce){.gcard .tri,.viz-root .btn,.viz-root .thm{transition:none}}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .viz-root{background:var(--page);color:var(--text-primary);min-height:100vh}
@@ -144,36 +141,90 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <script>try{var __t=localStorage.getItem("dashT4-tema");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <div class="viz-root">
 <section id="menu" class="menu" hidden>
-  <div class="menu-art" aria-hidden="true">
-    <span style="left:6%;top:16%">π</span><span style="left:86%;top:13%">∑</span><span style="left:72%;top:36%">√x</span>
-    <span style="left:10%;top:64%">∫</span><span style="left:42%;top:84%">x²</span><span style="left:90%;top:60%">Δ</span><span style="left:55%;top:9%">θ</span><span style="left:27%;top:44%">∞</span>
-    <svg viewBox="0 0 720 420"><g fill="none" stroke-linecap="round"><path d="M40 380 L700 380 M80 410 L80 20" stroke="var(--m-glyph)" stroke-width="3"/>
-      <path d="M110 60 Q 335 700 560 60" stroke="var(--m-acc)" stroke-opacity=".22" stroke-width="5"/>
-      <path d="M90 340 C 220 300 300 180 420 170 S 620 120 690 40" stroke="var(--m-acc2)" stroke-opacity=".22" stroke-width="5"/></g>
-      <g fill="var(--m-acc)" fill-opacity=".3"><circle cx="335" cy="380" r="7"/><circle cx="420" cy="170" r="7"/></g></svg>
-  </div>
   <div class="menu-in">
     <div class="menu-top">
       <div class="brand"><span class="logo" aria-hidden="true">∑</span><div><b>MathsT4 · Modul Guru</b><small>Oleh: Cikgu HAP, SMK Bugaya II Semporna</small></div></div>
-      <button type="button" class="thm" data-thm>🌙 Mod gelap</button>
     </div>
-    <h1>Selamat datang, <em>Cikgu</em>.</h1>
-    <p class="lead">Modul Matematik Tingkatan 4 KSSM. Cuba soalan seperti murid, atau pantau kemajuan kelas anda.</p>
-    <div class="mcards">
-      <a class="mcard" href="index.html" target="_blank" rel="noopener" id="toModul">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="var(--m-acc)" stroke-width="2.4" stroke-linecap="round"><path d="M4 30h27M6 32V3"/><path d="M8 6c4 22 15 22 19 0"/><circle cx="17.5" cy="22.4" r="2" fill="var(--m-acc)"/></svg></span>
-        <h2>Cuba modul murid</h2>
-        <p>Buka Modul Matematik T4 luar talian dan jawab sendiri soalan setiap bab, sama seperti yang dilihat murid.</p>
-        <span class="go">Buka modul ↗</span>
+    <div class="cardwrap">
+    <svg class="gcard" viewBox="0 0 1040 1512" role="group" aria-label="Menu utama guru">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".22" stop-color="#ffd24a"/><stop offset=".45" stop-color="#c98a10"/><stop offset=".62" stop-color="#ffe27a"/><stop offset=".82" stop-color="#d79a1c"/><stop offset="1" stop-color="#fff1a8"/></linearGradient>
+        <linearGradient id="gText" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d2"/><stop offset=".32" stop-color="#ffd85c"/><stop offset=".58" stop-color="#d9960f"/><stop offset=".75" stop-color="#ffe892"/><stop offset="1" stop-color="#a86a00"/></linearGradient>
+        <radialGradient id="gNavy" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1d4aa3"/><stop offset=".45" stop-color="#0f2a66"/><stop offset="1" stop-color="#07142f"/></radialGradient>
+        <radialGradient id="gPurple" cx=".7" cy=".65" r=".9"><stop offset="0" stop-color="#6a1f8a"/><stop offset=".5" stop-color="#3d0f57"/><stop offset="1" stop-color="#1c0628"/></radialGradient>
+        <radialGradient id="gSpark"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffcc33" stop-opacity="0"/></radialGradient>
+        <pattern id="pDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.3" fill="#ffcf4d"/></pattern>
+        <radialGradient id="gFade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="mDotsA"><ellipse cx="170" cy="760" rx="260" ry="140" fill="url(#gFade)"/></mask>
+        <mask id="mDotsB"><ellipse cx="870" cy="560" rx="240" ry="120" fill="url(#gFade)"/><ellipse cx="240" cy="1420" rx="260" ry="90" fill="url(#gFade)"/></mask>
+        <clipPath id="cTL"><path d="M40 40 H950 L40 1360 Z"/></clipPath>
+        <clipPath id="cBR"><path d="M1000 152 V1472 H90 Z"/></clipPath>
+        <filter id="fGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="fText" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity=".65"/><feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#ffc83a" flood-opacity=".45"/></filter>
+        <symbol id="sSpark" viewBox="-40 -40 80 80"><circle r="26" fill="url(#gSpark)"/><path d="M0-38C3-4 4-3 38 0 4 3 3 4 0 38-3 4-4 3-38 0-4-3-3-4 0-38Z" fill="#fffbe6"/></symbol>
+      </defs>
+
+      <!-- Dashboard (atas kiri) -->
+      <g class="tri" id="toDash" role="button" tabindex="0" aria-label="Dashboard Analisis: kemajuan, masa belajar, ujian diagnostik dan markah misi">
+        <path d="M40 40 H950 L40 1360 Z" fill="url(#gNavy)"/>
+        <g clip-path="url(#cTL)">
+          <rect x="0" y="560" width="520" height="420" fill="url(#pDots)" mask="url(#mDotsA)" opacity=".75"/>
+          <path d="M40 1120 C170 1000 330 930 500 905 C350 965 210 1050 40 1200 Z" fill="url(#gGold)" opacity=".9"/>
+          <path d="M40 980 C200 850 380 800 560 790 C390 830 220 900 40 1040 Z" fill="url(#gGold)" opacity=".55"/>
+          <path d="M40 700 C200 760 400 780 620 700" stroke="#2a62c9" stroke-opacity=".35" stroke-width="40" fill="none"/>
+        </g>
+        <path d="M40 40 H950 L40 1360 Z" fill="none" stroke="url(#gGold)" stroke-width="16" stroke-linejoin="round" filter="url(#fGlow)"/>
+        <path d="M66 66 H900 L66 1276 Z" fill="none" stroke="#ffd860" stroke-opacity=".45" stroke-width="3" stroke-linejoin="round"/>
+        <g filter="url(#fGlow)" fill="none" stroke="url(#gGold)" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="190" y="118" width="300" height="196" rx="22" stroke-width="16" fill="#0a1a3f"/>
+          <path d="M310 316 V346 M262 352 H360" stroke-width="16"/>
+          <path d="M228 270 H452" stroke-width="10"/>
+          <g fill="url(#gGold)" stroke="none"><rect x="248" y="225" width="30" height="40" rx="3"/><rect x="290" y="200" width="30" height="65" rx="3"/><rect x="332" y="172" width="30" height="93" rx="3"/><rect x="374" y="148" width="30" height="117" rx="3"/></g>
+          <circle cx="452" cy="268" r="50" stroke-width="15" fill="#0b1630"/>
+          <path d="M424 250 A32 32 0 0 1 458 236" stroke="#fff6cc" stroke-width="6" stroke-opacity=".8"/>
+          <path d="M490 306 L528 348" stroke-width="20"/>
+        </g>
+        <g class="ttl" filter="url(#fText)" font-family="Georgia,'Times New Roman',serif" font-weight="700" text-anchor="middle" fill="url(#gText)" stroke="#5a3700" stroke-width="2.5" paint-order="stroke">
+          <text x="352" y="452" font-size="104" font-style="italic">Dashboard</text>
+          <text x="352" y="560" font-size="104" font-style="italic">Analisis</text>
+        </g>
+        <g fill="url(#gGold)"><rect x="122" y="604" width="168" height="4" rx="2"/><rect x="342" y="604" width="168" height="4" rx="2"/><path d="M316 588 L332 606 L316 624 L300 606Z" fill="none" stroke="url(#gGold)" stroke-width="5"/></g>
+        <use href="#sSpark" x="90" y="70" width="80" height="80"/><use href="#sSpark" x="185" y="100" width="44" height="44"/>
+      </g>
+
+      <!-- Cuba modul murid (bawah kanan) -->
+      <a class="tri" id="toModul" href="index.html" target="_blank" rel="noopener" aria-label="Cuba modul murid: jawab sendiri soalan setiap bab">
+        <path d="M1000 152 V1472 H90 Z" fill="url(#gPurple)"/>
+        <g clip-path="url(#cBR)">
+          <rect x="560" y="420" width="480" height="300" fill="url(#pDots)" mask="url(#mDotsB)" opacity=".75"/>
+          <rect x="0" y="1320" width="560" height="200" fill="url(#pDots)" mask="url(#mDotsB)" opacity=".6"/>
+          <path d="M1000 380 C880 470 760 560 600 640 C780 600 900 540 1000 470 Z" fill="url(#gGold)" opacity=".9"/>
+          <path d="M1000 300 C900 360 800 420 680 460 C820 450 920 410 1000 370 Z" fill="url(#gGold)" opacity=".5"/>
+          <path d="M90 1460 C350 1380 650 1360 1000 1290 L1000 1340 C700 1400 380 1420 90 1480 Z" fill="url(#gGold)" opacity=".85"/>
+          <path d="M520 1450 C700 1420 860 1380 1000 1350" stroke="#b04fd6" stroke-opacity=".5" stroke-width="18" fill="none"/>
+        </g>
+        <path d="M1000 152 V1472 H90 Z" fill="none" stroke="url(#gGold)" stroke-width="16" stroke-linejoin="round" filter="url(#fGlow)"/>
+        <path d="M974 236 V1446 H176 Z" fill="none" stroke="#ffd860" stroke-opacity=".45" stroke-width="3" stroke-linejoin="round"/>
+        <g filter="url(#fGlow)" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M700 905 C640 870 560 862 488 878 L488 1028 C560 1014 640 1022 700 1056 Z" fill="#f6dc8e" stroke="url(#gGold)" stroke-width="12"/>
+          <path d="M700 905 C760 870 840 862 912 878 L912 1028 C840 1014 760 1022 700 1056 Z" fill="#f2d27a" stroke="url(#gGold)" stroke-width="12"/>
+          <path d="M470 1032 C560 1018 640 1030 700 1068 C760 1030 840 1018 930 1032 L930 1052 C840 1042 760 1052 700 1090 C640 1052 560 1042 470 1052 Z" fill="url(#gGold)"/>
+          <g fill="#3d0f57"><circle cx="700" cy="930" r="30"/><path d="M640 1030 C640 980 760 980 760 1030 Z"/><circle cx="620" cy="955" r="22"/><path d="M578 1022 C578 985 662 985 662 1022 Z"/><circle cx="780" cy="955" r="22"/><path d="M738 1022 C738 985 822 985 822 1022 Z"/></g>
+          <path d="M700 760 L840 812 L700 864 L560 812 Z" fill="url(#gGold)" stroke="#8a5a00" stroke-width="3"/>
+          <path d="M622 840 V880 C660 902 740 902 778 880 V840 L700 870 Z" fill="url(#gGold)" stroke="#8a5a00" stroke-width="3"/>
+          <path d="M700 812 L812 832 V880" fill="none" stroke="url(#gGold)" stroke-width="5"/>
+          <path d="M804 880 L820 880 L826 912 L798 912 Z" fill="url(#gGold)"/>
+        </g>
+        <g class="ttl" filter="url(#fText)" font-family="Georgia,'Times New Roman',serif" font-weight="700" text-anchor="middle" fill="url(#gText)" stroke="#5a3700" stroke-width="2.5" paint-order="stroke">
+          <text x="690" y="1190" font-size="104" font-style="italic">Cuba Modul</text>
+          <text x="690" y="1298" font-size="104" font-style="italic">Murid</text>
+        </g>
+        <g fill="url(#gGold)"><rect x="392" y="1342" width="196" height="4" rx="2"/><rect x="642" y="1342" width="196" height="4" rx="2"/><path d="M615 1326 L631 1344 L615 1362 L599 1344Z" fill="none" stroke="url(#gGold)" stroke-width="5"/></g>
+        <use href="#sSpark" x="955" y="105" width="90" height="90"/><use href="#sSpark" x="40" y="1430" width="70" height="70"/>
       </a>
-      <button type="button" class="mcard" id="toDash">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="var(--m-acc2)" stroke-width="2.4" stroke-linecap="round"><path d="M4 30h27"/><path d="M8 26v-8M14 26V10M20 26v-11M26 26V5"/></svg></span>
-        <h2>Dashboard analisis</h2>
-        <p>Lihat kemajuan murid, masa belajar, ujian diagnostik dan bab yang paling mencabar bagi setiap kelas.</p>
-        <span class="go">Masuk dashboard →</span>
-      </button>
+    </svg>
     </div>
-    <div class="mfoot"><span>Data murid disimpan dalam Google Sheet DELIMa milik guru.</span><span><i>f</i>(<i>x</i>) = <i>ax</i>² + <i>bx</i> + <i>c</i></span></div>
+    <div class="mfoot"><span>Data murid disimpan dalam Google Sheet DELIMa milik admin.</span></div>
   </div>
 </section>
 <div class="wrap">
@@ -590,6 +641,11 @@ $('toDash').onclick=function(){
   if(ss('pinT4') && API){ $('login').hidden=false; muat(ss('pinT4')).catch(function(){ $('login').hidden=false; $('app').hidden=true }) }
   else { $('login').hidden=false; try{ $('pin').focus() }catch(e){} }
 };
+/* papan kekunci + kesan tekan untuk segi tiga dashboard */
+(function(){ var d=$('toDash'); if(!d) return;
+  d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); d.classList.add('tekan'); setTimeout(function(){ d.classList.remove('tekan'); d.onclick&&d.onclick() },120) } });
+  [d,$('toModul')].forEach(function(el){ if(!el) return; el.addEventListener('touchstart',function(){ el.classList.add('tekan') },{passive:true}); el.addEventListener('touchend',function(){ setTimeout(function(){ el.classList.remove('tekan') },130) }) });
+})();
 })();
 </script>
 </body>

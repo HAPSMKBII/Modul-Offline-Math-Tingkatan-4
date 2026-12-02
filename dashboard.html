@@ -20,6 +20,41 @@
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
   --page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#a3a3a3;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
   --series-1:#338ced;--series-2:#e76624;--good-ink:#53c556;--accent:#519ced;--chip:#22262d}}
+[data-theme="dark"] .viz-root{color-scheme:dark;
+  --page:#0b0b0b;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#a3a3a3;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
+  --series-1:#338ced;--series-2:#e76624;--good-ink:#53c556;--accent:#519ced;--chip:#22262d}
+.viz-root{--m-bg:#f3f6fb;--m-ink:#0f1b3d;--m-sub:#4a5878;--m-line:rgba(27,100,190,.07);--m-line2:rgba(27,100,190,.14);--m-card:rgba(255,255,255,.92);--m-cardb:#d6e0f0;--m-glyph:rgba(15,74,150,.10);--m-acc:#1b64be;--m-acc2:#0a8f7a;--m-tint:#e8f0fb}
+[data-theme="dark"] .viz-root{--m-bg:#0b1226;--m-ink:#eef2ff;--m-sub:#a7b3d6;--m-line:rgba(120,160,255,.06);--m-line2:rgba(120,160,255,.12);--m-card:rgba(18,27,54,.92);--m-cardb:#2a3767;--m-glyph:rgba(160,190,255,.09);--m-acc:#6ea8ff;--m-acc2:#3fd1b4;--m-tint:#16224a}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{--m-bg:#0b1226;--m-ink:#eef2ff;--m-sub:#a7b3d6;--m-line:rgba(120,160,255,.06);--m-line2:rgba(120,160,255,.12);--m-card:rgba(18,27,54,.92);--m-cardb:#2a3767;--m-glyph:rgba(160,190,255,.09);--m-acc:#6ea8ff;--m-acc2:#3fd1b4;--m-tint:#16224a}}
+.menu{position:relative;min-height:100vh;overflow:hidden;color:var(--m-ink);background-color:var(--m-bg);
+  background-image:linear-gradient(var(--m-line2) 1px,transparent 1px),linear-gradient(90deg,var(--m-line2) 1px,transparent 1px),linear-gradient(var(--m-line) 1px,transparent 1px),linear-gradient(90deg,var(--m-line) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.menu[hidden]{display:none}
+.menu-art{position:absolute;inset:0;pointer-events:none}
+.menu-art span{position:absolute;font:italic 600 clamp(28px,5vw,64px)/1 "Cambria Math","Times New Roman",serif;color:var(--m-glyph);user-select:none}
+.menu-art svg{position:absolute;right:-40px;bottom:-30px;width:min(72vw,720px)}
+.menu-in{position:relative;max-width:1040px;margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;min-height:100vh}
+.menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:700 26px/1 "Cambria Math","Times New Roman",serif;color:#fff;background:linear-gradient(135deg,var(--m-acc),var(--m-acc2));box-shadow:0 8px 20px -8px var(--m-acc)}
+.brand b{display:block;font-size:1.05rem;letter-spacing:.01em}.brand small{color:var(--m-sub);font-size:.82rem}
+.menu h1{font-size:clamp(1.7rem,4.2vw,2.7rem);letter-spacing:-.02em;margin:8vh 0 6px;line-height:1.15}
+.menu h1 em{font-style:normal;background:linear-gradient(90deg,var(--m-acc),var(--m-acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu .lead{color:var(--m-sub);font-size:1.05rem;margin:0 0 28px;max-width:620px}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.mcard{display:flex;flex-direction:column;gap:8px;text-align:left;text-decoration:none;font:inherit;color:var(--m-ink);background:var(--m-card);border:1px solid var(--m-cardb);border-radius:20px;padding:22px 22px 20px;cursor:pointer;
+  box-shadow:0 18px 40px -24px rgba(15,27,61,.45);transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--m-acc);box-shadow:0 24px 50px -24px rgba(27,100,190,.55)}
+.mcard:focus-visible,.thm:focus-visible{outline:3px solid var(--m-acc);outline-offset:3px}
+.mcard .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--m-tint);border:1px solid var(--m-cardb)}
+.mcard .ic svg{width:34px;height:34px}
+.mcard h2{margin:6px 0 0;font-size:1.25rem}
+.mcard p{margin:0;color:var(--m-sub);font-size:.95rem}
+.mcard .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--m-acc)}
+.mfoot{margin-top:auto;padding-top:32px;color:var(--m-sub);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mfoot i{font-family:"Cambria Math","Times New Roman",serif}
+.thm{min-height:40px;border-radius:999px;border:1px solid var(--m-cardb);background:var(--m-card);color:var(--m-ink);padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.mcard{transition:none}}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .viz-root{background:var(--page);color:var(--text-primary);min-height:100vh}
@@ -106,7 +141,41 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 <script src="soalan.js" onerror="void 0"></script>
 </head>
 <body>
+<script>try{var __t=localStorage.getItem("dashT4-tema");if(__t)document.documentElement.setAttribute("data-theme",__t)}catch(e){}</script>
 <div class="viz-root">
+<section id="menu" class="menu" hidden>
+  <div class="menu-art" aria-hidden="true">
+    <span style="left:6%;top:16%">π</span><span style="left:86%;top:13%">∑</span><span style="left:72%;top:36%">√x</span>
+    <span style="left:10%;top:64%">∫</span><span style="left:42%;top:84%">x²</span><span style="left:90%;top:60%">Δ</span><span style="left:55%;top:9%">θ</span><span style="left:27%;top:44%">∞</span>
+    <svg viewBox="0 0 720 420"><g fill="none" stroke-linecap="round"><path d="M40 380 L700 380 M80 410 L80 20" stroke="var(--m-glyph)" stroke-width="3"/>
+      <path d="M110 60 Q 335 700 560 60" stroke="var(--m-acc)" stroke-opacity=".22" stroke-width="5"/>
+      <path d="M90 340 C 220 300 300 180 420 170 S 620 120 690 40" stroke="var(--m-acc2)" stroke-opacity=".22" stroke-width="5"/></g>
+      <g fill="var(--m-acc)" fill-opacity=".3"><circle cx="335" cy="380" r="7"/><circle cx="420" cy="170" r="7"/></g></svg>
+  </div>
+  <div class="menu-in">
+    <div class="menu-top">
+      <div class="brand"><span class="logo" aria-hidden="true">∑</span><div><b>MathsT4 · Modul Guru</b><small>Oleh: Cikgu HAP, SMK Bugaya II Semporna</small></div></div>
+      <button type="button" class="thm" data-thm>🌙 Mod gelap</button>
+    </div>
+    <h1>Selamat datang, <em>Cikgu</em>.</h1>
+    <p class="lead">Modul Matematik Tingkatan 4 KSSM. Cuba soalan seperti murid, atau pantau kemajuan kelas anda.</p>
+    <div class="mcards">
+      <a class="mcard" href="index.html" target="_blank" rel="noopener" id="toModul">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="var(--m-acc)" stroke-width="2.4" stroke-linecap="round"><path d="M4 30h27M6 32V3"/><path d="M8 6c4 22 15 22 19 0"/><circle cx="17.5" cy="22.4" r="2" fill="var(--m-acc)"/></svg></span>
+        <h2>Cuba modul murid</h2>
+        <p>Buka Modul Matematik T4 luar talian dan jawab sendiri soalan setiap bab, sama seperti yang dilihat murid.</p>
+        <span class="go">Buka modul ↗</span>
+      </a>
+      <button type="button" class="mcard" id="toDash">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="var(--m-acc2)" stroke-width="2.4" stroke-linecap="round"><path d="M4 30h27"/><path d="M8 26v-8M14 26V10M20 26v-11M26 26V5"/></svg></span>
+        <h2>Dashboard analisis</h2>
+        <p>Lihat kemajuan murid, masa belajar, ujian diagnostik dan bab yang paling mencabar bagi setiap kelas.</p>
+        <span class="go">Masuk dashboard →</span>
+      </button>
+    </div>
+    <div class="mfoot"><span>Data murid disimpan dalam Google Sheet DELIMa milik guru.</span><span><i>f</i>(<i>x</i>) = <i>ax</i>² + <i>bx</i> + <i>c</i></span></div>
+  </div>
+</section>
 <div class="wrap">
 
 <section id="login" class="card" hidden>
@@ -116,7 +185,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
     <label class="f" for="pin">PIN guru</label>
     <input id="pin" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 8px">
     <p class="err" id="loginErr" role="alert"></p>
-    <div class="toolbar"><button class="btn" type="button" id="pasangBtn2" hidden>📲 Pasang aplikasi</button><button class="btn pri" type="submit">Buka dashboard</button><button class="btn" type="button" id="demoBtn">Lihat contoh (data rekaan)</button></div>
+    <div class="toolbar"><button class="btn" type="button" id="pasangBtn2" hidden>📲 Pasang aplikasi</button><button class="btn pri" type="submit">Buka dashboard</button><button class="btn" type="button" data-menu>← Menu utama</button><button class="btn" type="button" id="demoBtn">Lihat contoh (data rekaan)</button></div>
   </form>
 </section>
 
@@ -132,6 +201,8 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
       <button class="btn pri" id="pasangBtn" type="button" hidden>📲 Pasang aplikasi</button>
       <button class="btn" id="refBtn" type="button">Muat semula</button>
       <button class="btn" id="csvBtn" type="button">Muat turun CSV</button>
+      <button class="btn" type="button" data-thm>🌙 Mod gelap</button>
+      <button class="btn" type="button" data-menu>🏠 Menu</button>
       <button class="btn" id="outBtn" type="button">Keluar</button>
     </div>
   </header>
@@ -244,7 +315,7 @@ function inkSeq(p){ return p>=75?'#fff':'#0b0b0b' }
 
 /* ---------- Lukis ---------- */
 function mula(){
-  $('login').hidden=true; $('app').hidden=false; $('demoNote').hidden=!DEMO;
+  $('menu').hidden=true; $('login').hidden=true; $('app').hidden=false; $('demoNote').hidden=!DEMO;
   var kel=[]; DATA.murid.forEach(function(m){ if(kel.indexOf(m.kelas)<0) kel.push(m.kelas) }); kel.sort();
   var cur=$('fKelas').value; $('fKelas').innerHTML='<option value="">Semua kelas</option>'+kel.map(function(k){return '<option'+(k===cur?' selected':'')+'>'+esc(k)+'</option>'}).join('');
   lukis();
@@ -503,8 +574,23 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone){ var 
   pp.textContent='iPhone/iPad: tekan butang Kongsi › "Add to Home Screen" untuk memasang dashboard ini sebagai aplikasi.'; $('loginF').appendChild(pp) }
 
 if(window.DEMO_AUTO || /[?&]demo\b/.test(location.search)){ DATA=demoData(); DEMO=true; mula() }
-else if(ss('pinT4') && API){ muat(ss('pinT4')).catch(function(){ $('login').hidden=false }) }
-else $('login').hidden=false;
+else $('menu').hidden=false;
+/* ---------- Menu utama & tema cerah/gelap ---------- */
+function tema(t){ var r=document.documentElement; if(t) r.setAttribute('data-theme',t); else r.removeAttribute('data-theme'); try{ if(t) localStorage.setItem('dashT4-tema',t); else localStorage.removeItem('dashT4-tema') }catch(e){} paintTema() }
+function gelap(){ var t=document.documentElement.getAttribute('data-theme'); if(t) return t==='dark'; try{ return window.matchMedia('(prefers-color-scheme: dark)').matches }catch(e){ return false } }
+function paintTema(){ var d=gelap(); document.querySelectorAll('[data-thm]').forEach(function(b){ b.textContent=d?'☀️ Mod cerah':'🌙 Mod gelap'; b.setAttribute('aria-pressed',String(d)) });
+  var mt=document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute('content',d?'#0b1226':'#18204e') }
+document.querySelectorAll('[data-thm]').forEach(function(b){ b.onclick=function(){ tema(gelap()?'light':'dark') } });
+try{ var tm=window.matchMedia('(prefers-color-scheme: dark)'); if(tm.addEventListener) tm.addEventListener('change',paintTema) }catch(e){}
+paintTema();
+function keMenu(){ $('app').hidden=true; $('login').hidden=true; $('menu').hidden=false; window.scrollTo(0,0) }
+document.querySelectorAll('[data-menu]').forEach(function(b){ b.onclick=keMenu });
+$('toDash').onclick=function(){
+  $('menu').hidden=true;
+  if(DATA){ $('app').hidden=false; return }
+  if(ss('pinT4') && API){ $('login').hidden=false; muat(ss('pinT4')).catch(function(){ $('login').hidden=false; $('app').hidden=true }) }
+  else { $('login').hidden=false; try{ $('pin').focus() }catch(e){} }
+};
 })();
 </script>
 </body>

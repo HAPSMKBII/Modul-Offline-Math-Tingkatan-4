@@ -18583,11 +18583,14 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
 .t4menu{position:absolute;z-index:60;min-width:230px;padding:8px;border-radius:18px;background:linear-gradient(180deg,#2c3678,#1c2356);border:1px solid #6f7ad0;box-shadow:0 18px 40px #050a2c99}
 .t4menu[hidden]{display:none}
 .t4menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:#fff;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.t4menu .t4lang{display:flex;align-items:center;gap:8px;padding:6px 10px 10px;margin-bottom:4px;border-bottom:1px solid #ffffff22;color:#cfd6ff;font-weight:700;font-size:.9em}.t4menu .t4lang button{width:auto;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #6f7ad0;justify-content:center}.t4menu .t4lang button[aria-pressed="true"]{background:linear-gradient(135deg,#fff07b,#ffbd39);color:#4c2a00;border-color:#fff1a6}
 .t4menu button:hover,.t4menu button:focus-visible{background:#ffffff1a;outline:none}
 .icon-btn:active,.t4menu button:active,.hx-out:active,.hx-reg:active{transform:translateY(2px) scale(.97);filter:brightness(.9)}
 @media (max-width:700px){
   #setBtn,#resBtn,#histBtn,#aboutBtn{display:none!important}
-  #menuBtn{display:inline-flex}
+  #home .tools{display:none!important}
+  #menuBtn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;padding:0!important;border-radius:50%!important;flex:none;font-size:24px}
+  #menuBtn #menuL{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   #home .head h1{font-size:22px!important;line-height:1.15!important;letter-spacing:-.01em!important}
   #home .author{font-size:11px!important;padding:6px 12px!important}
   #home .head{margin:4px 0 10px!important}
@@ -18603,7 +18606,10 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
   var m=document.createElement('div'); m.className='t4menu'; m.id='t4menu'; m.hidden=true; m.setAttribute('role','menu'); document.body.appendChild(m);
   function en(){ try{ return localStorage.getItem('modulT4-lang')==='en' }catch(e){ return false } }
   var IT=[['setBtn','⚙️','Tetapan','Settings'],['resBtn','📋','Keputusan','Results'],['histBtn','📈','Sejarah markah','Score history'],['aboutBtn','ℹ️','Tentang modul','About this module']];
-  function paint(){ var E=en(); m.innerHTML=''; IT.forEach(function(x){ var o=document.createElement('button'); o.type='button'; o.setAttribute('role','menuitem'); o.innerHTML='<span aria-hidden="true">'+x[1]+'</span> '+(E?x[3]:x[2]); o.onclick=function(){ close(); var t=document.getElementById(x[0]); if(t) t.click() }; m.appendChild(o) });
+  function paint(){ var E=en(); m.innerHTML='';
+    var lg=document.createElement('div'); lg.className='t4lang'; lg.innerHTML='<span>'+(E?'Language':'Bahasa')+'</span>';
+    [['ms','BM'],['en','BI']].forEach(function(x){ var o=document.createElement('button'); o.type='button'; o.textContent=x[1]; o.setAttribute('aria-pressed',String((x[0]==='en')===E)); o.onclick=function(e){ e.stopPropagation(); var t=document.querySelector('#home .lang [data-lang="'+x[0]+'"]'); if(t) t.click(); paint(); place() }; lg.appendChild(o) });
+    m.appendChild(lg); IT.forEach(function(x){ var o=document.createElement('button'); o.type='button'; o.setAttribute('role','menuitem'); o.innerHTML='<span aria-hidden="true">'+x[1]+'</span> '+(E?x[3]:x[2]); o.onclick=function(){ close(); var t=document.getElementById(x[0]); if(t) t.click() }; m.appendChild(o) });
     var l=document.getElementById('menuL'); if(l) l.textContent=E?'Menu':'Menu'; }
   function place(){ var r=b.getBoundingClientRect(); m.style.top=(r.bottom+window.scrollY+6)+'px'; m.style.left=Math.max(8,Math.min(r.left+window.scrollX,document.documentElement.clientWidth-m.offsetWidth-8))+'px' }
   function open(){ paint(); m.hidden=false; place(); b.setAttribute('aria-expanded','true'); var f=m.querySelector('button'); if(f) f.focus() }
@@ -18612,6 +18618,11 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
   document.addEventListener('click',function(e){ if(!m.hidden && !m.contains(e.target)) close() });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !m.hidden){ close(); b.focus() } });
   window.addEventListener('resize',function(){ if(!m.hidden) place() });
+  /* telefon: butang menu di sebelah petak profil; komputer: dalam baris alat */
+  var mq=window.matchMedia('(max-width:700px)'), home=tools;
+  function move(){ var sl=document.getElementById('hxMenuSlot'); if(mq.matches && sl){ if(b.parentNode!==sl) sl.appendChild(b) } else if(b.parentNode!==tools) tools.appendChild(b) }
+  if(mq.addEventListener) mq.addEventListener('change',move); else if(mq.addListener) mq.addListener(move);
+  setTimeout(move,0); window.addEventListener('load',move);
 })();
 /* tutup skrin memuatkan */
 (function(){ function hide(){ var l=document.getElementById('t4load'); if(!l) return; l.style.opacity='0'; setTimeout(function(){ if(l.parentNode) l.parentNode.removeChild(l) },350) }
@@ -18891,12 +18902,12 @@ window.T4_LAYER_SRC="/* Lapisan misi v4 (disuntik ke setiap modul oleh pelancar)
     '.hx-prof{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 8px;border-radius:999px;background:linear-gradient(180deg,#2c3678f2,#1c2356f2);border:1px solid #6f7ad0;box-shadow:0 4px 14px #050a2c66;color:#fff;font-size:calc(13px*var(--z,1));max-width:100%}'+
     '.hx-prof[hidden]{display:none}.hx-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#4c2a00;background:linear-gradient(135deg,#fff07b,#ffbd39)}'+
     '.hx-pi{display:flex;flex-direction:column;line-height:1.2;min-width:0}.hx-pi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}.hx-pi small{opacity:.85}'+
-    '.hx-st{font-size:.85em;opacity:.75}#menuBtn{gap:6px}.hx-reg{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #fff1a6;background:linear-gradient(135deg,#fff07b,#ffbd39 60%,#ff9630);color:#4c2a00;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #a65b18}#hapSync[hidden]{display:none}.hx-out{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffb3b3;background:#fff1f1;color:#8a1c1c;font:inherit;font-weight:800;cursor:pointer}';
+    '.hx-out,.hx-reg{white-space:nowrap;flex:none}.hx-row2{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}.hx-row2 .hx-prof{min-width:0;flex:0 1 auto}#hxMenuSlot:empty{display:none}.hx-st{font-size:.85em;opacity:.75}#menuBtn{gap:6px}.hx-reg{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #fff1a6;background:linear-gradient(135deg,#fff07b,#ffbd39 60%,#ff9630);color:#4c2a00;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #a65b18}#hapSync[hidden]{display:none}.hx-out{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ffb3b3;background:#fff1f1;color:#8a1c1c;font:inherit;font-weight:800;cursor:pointer}';
   document.head.appendChild(css);
 
   /* ---------- Petak profil murid (atas, kanan) ---------- */
   var prof=document.createElement('div'); prof.className='hx-prof'; prof.id='hxProf'; prof.hidden=true;
-  (function(){ var au=document.querySelector('#home .author'); if(au && au.parentNode){ var row=document.createElement('div'); row.className='hx-toprow'; au.parentNode.insertBefore(row,au); row.appendChild(au); row.appendChild(prof) } })();
+  (function(){ var au=document.querySelector('#home .author'); if(au && au.parentNode){ var row=document.createElement('div'); row.className='hx-toprow'; au.parentNode.insertBefore(row,au); row.appendChild(au); var r2=document.createElement('div'); r2.className='hx-row2'; r2.appendChild(prof); var sl=document.createElement('div'); sl.id='hxMenuSlot'; r2.appendChild(sl); row.appendChild(r2) } })();
   function paintProf(){
     var m=murid();
     if(!m){ prof.hidden=false; prof.className='hx-prof hx-anon';
